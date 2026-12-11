@@ -1,0 +1,121 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #08090d;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#stage {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #27242d, #08090d 72%);
+}
+
+#video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #08090d;
+}
+
+#stage.mirror-mode #video {
+  z-index: 1;
+}
+
+#stage.mirror-mode #cover,
+#stage.mirror-mode #message,
+#stage.mirror-mode #lyrics {
+  display: none;
+}
+
+#audio,
+#vocalsAudio {
+  display: none;
+}
+
+#cover {
+  position: absolute;
+  width: min(52vw, 52vh);
+  height: min(52vw, 52vh);
+  object-fit: contain;
+  border-radius: 2rem;
+  box-shadow: 0 1.5rem 5rem #0009;
+}
+
+#message {
+  position: absolute;
+  z-index: 2;
+  left: 4vw;
+  right: 4vw;
+  top: 8vh;
+  text-align: center;
+  font-size: clamp(1.25rem, 3vw, 2.5rem);
+  color: #e7e4eb;
+  text-shadow: 0 2px 12px #000;
+}
+
+#lyrics {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 9%;
+  width: 80%;
+  max-width: calc(100% - 48px);
+  padding: 1px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: clamp(22px, 3.2vw, 48px);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.karaoke-subtitle-line {
+  width: 100%;
+}
+
+.karaoke-subtitle-top-line {
+  text-align: left;
+}
+
+.karaoke-subtitle-bottom-line {
+  text-align: right;
+}
+
+.karaoke-character {
+  color: #fff;
+}
+
+.karaoke-character.complete {
+  color: #a4e8d1;
+}
+
+.karaoke-character.active {
+  background-image: linear-gradient(90deg, #a4e8d1 0%, #a4e8d1 var(--fill), #fff var(--fill), #fff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
