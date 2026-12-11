@@ -23,3 +23,4 @@ The Pages URL is normally `https://<owner>.github.io/<repository>/`. Register th
 ## Network and media
 
 The Receiver page is downloaded from GitHub Pages over HTTPS. In the default mirror mode, MintPlayer captures the Player area and audio locally and sends the stream directly to the Receiver over WebRTC using LAN ICE candidates without an external STUN dependency. Direct media mode does not upload assets to Pages: the desktop app serves only explicitly authorized session files over a temporary, token-protected LAN HTTP endpoint. The Chromecast and PC must be able to reach one another on the same network.
+# CastReceiver
